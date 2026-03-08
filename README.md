@@ -36,13 +36,13 @@ void setup() {
 
 void moveForward() {
     digitalWrite(inp1, HIGH);
-    digitalWrite(inp2, LOW);
-    digitalWrite(inp3, HIGH);
-    digitalWrite(inp4, LOW);
+    digitalWrite(inp2, LOW); // down right
+    digitalWrite(inp3, LOW);
+    digitalWrite(inp4, HIGH); // up right
     digitalWrite(inp5, HIGH);
-    digitalWrite(inp6, LOW);
-    digitalWrite(inp7, LOW);
-    digitalWrite(inp8, HIGH);
+    digitalWrite(inp6, LOW); // up left
+    digitalWrite(inp7, HIGH);
+    digitalWrite(inp8, LOW); // down left
 
     analogWrite(enb1, 150);
     analogWrite(enb2, 150);
@@ -53,12 +53,12 @@ void moveForward() {
 void moveBackward() {
     digitalWrite(inp1, LOW);
     digitalWrite(inp2, HIGH);
-    digitalWrite(inp3, LOW);
-    digitalWrite(inp4, HIGH);
+    digitalWrite(inp3, HIGH);
+    digitalWrite(inp4, LOW);
     digitalWrite(inp5, LOW);
     digitalWrite(inp6, HIGH);
-    digitalWrite(inp7, HIGH);
-    digitalWrite(inp8, LOW);
+    digitalWrite(inp7, LOW);
+    digitalWrite(inp8, HIGH);
 
     analogWrite(enb1, 100);
     analogWrite(enb2, 100);
@@ -114,5 +114,8 @@ void stop() {
 
 void loop() {
     moveForward();
+    delay(2000);
+    stop();
+    delay(4000);
 }
 ```
