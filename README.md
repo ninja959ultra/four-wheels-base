@@ -3,33 +3,35 @@
 ```
 #include <Arduino.h>
 
-int inp1 = 36;
-int inp2 = 37;
-int inp3 = 38;
-int inp4 = 39;
-int inp5 = 40;
-int inp6 = 41;
-int inp7 = 42;
-int inp8 = 43;
+int inp1 = 35;
+int inp2 = 34;
+int inp3 = 37;
+int inp4 = 36;
+int inp5 = 31;
+int inp6 = 30;
+int inp7 = 33;
+int inp8 = 32;
 int enb1 = 2;
 int enb2 = 3;
 int enb3 = 4;
 int enb4 = 5;
+int stby1 = 28;
+int stby2 = 29;
 
 
 void setup() {
-    pinMode(inp1, OUTPUT);
-    pinMode(inp2, OUTPUT);
-    pinMode(inp3, OUTPUT);
-    pinMode(inp4, OUTPUT);
-    pinMode(inp5, OUTPUT);
-    pinMode(inp6, OUTPUT);
-    pinMode(inp7, OUTPUT);
-    pinMode(inp8, OUTPUT);
-    pinMode(enb1, OUTPUT);
-    pinMode(enb2, OUTPUT);
-    pinMode(enb3, OUTPUT);
-    pinMode(enb4, OUTPUT);
+    for (byte i=28; i<38; i++) {
+        pinMode(i, OUTPUT);
+    }
+
+    for (byte i=2; i<6; i++) {
+        pinMode(i, OUTPUT);
+    }
+
+    digitalWrite(stby1, HIGH);
+    digitalWrite(stby2, HIGH);
+
+    // Serial.begin(9600);
 }
 
 void moveForward() {
@@ -42,10 +44,10 @@ void moveForward() {
     digitalWrite(inp7, LOW);
     digitalWrite(inp8, HIGH);
 
-    analogWrite(enb1, 100);
-    analogWrite(enb2, 100);
-    analogWrite(enb3, 100);
-    analogWrite(enb4, 100);
+    analogWrite(enb1, 150);
+    analogWrite(enb2, 150);
+    analogWrite(enb3, 150);
+    analogWrite(enb4, 150);
 }
 
 void moveBackward() {
@@ -111,6 +113,6 @@ void stop() {
 }
 
 void loop() {
-    
+    moveForward();
 }
 ```
