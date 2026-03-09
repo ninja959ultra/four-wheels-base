@@ -1,7 +1,9 @@
 # four-wheels-base
 
 ```
-#include <Arduino.h>
+#include <IRremote.hpp>
+#define IR_RECEIVE_PIN 6
+
 
 int inp1 = 35;
 int inp2 = 34;
@@ -31,7 +33,9 @@ void setup() {
     digitalWrite(stby1, HIGH);
     digitalWrite(stby2, HIGH);
 
-    // Serial.begin(9600);
+    IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK); // Start the receive
+
+    Serial.begin(9600);
 }
 
 void moveForward() {
@@ -44,10 +48,10 @@ void moveForward() {
     digitalWrite(inp7, HIGH);
     digitalWrite(inp8, LOW); // down left
 
-    analogWrite(enb1, 150);
-    analogWrite(enb2, 150);
-    analogWrite(enb3, 150);
-    analogWrite(enb4, 150);
+    analogWrite(enb1, 200);
+    analogWrite(enb2, 200);
+    analogWrite(enb3, 200);
+    analogWrite(enb4, 200);
 }
 
 void moveBackward() {
@@ -60,10 +64,10 @@ void moveBackward() {
     digitalWrite(inp7, LOW);
     digitalWrite(inp8, HIGH);
 
-    analogWrite(enb1, 100);
-    analogWrite(enb2, 100);
-    analogWrite(enb3, 100);
-    analogWrite(enb4, 100);
+    analogWrite(enb1, 200);
+    analogWrite(enb2, 200);
+    analogWrite(enb3, 200);
+    analogWrite(enb4, 200);
 }
 
 void turnLeft() {
@@ -76,10 +80,10 @@ void turnLeft() {
     digitalWrite(inp7, LOW);
     digitalWrite(inp8, HIGH);
 
-    analogWrite(enb1, 100);
-    analogWrite(enb2, 100);
-    analogWrite(enb3, 100);
-    analogWrite(enb4, 100);
+    analogWrite(enb1, 200);
+    analogWrite(enb2, 200);
+    analogWrite(enb3, 200);
+    analogWrite(enb4, 200);
 }
 
 void turnRight() {
@@ -92,10 +96,10 @@ void turnRight() {
     digitalWrite(inp7, HIGH);
     digitalWrite(inp8, LOW);
 
-    analogWrite(enb1, 100);
-    analogWrite(enb2, 100);
-    analogWrite(enb3, 100);
-    analogWrite(enb4, 100);
+    analogWrite(enb1, 200);
+    analogWrite(enb2, 200);
+    analogWrite(enb3, 200);
+    analogWrite(enb4, 200);
 }
 
 void stop() {
@@ -113,9 +117,48 @@ void stop() {
 }
 
 void loop() {
-    moveForward();
-    delay(2000);
-    stop();
-    delay(4000);
+
+    static long lastSignal = 0;   // يخزن آخر إشارة تم ضغطها
+
+    if (IrReceiver.decode()) {
+
+        lastSignal = IrReceiver.decodedIRData.decodedRawData;
+
+        Serial.print("New Signal: ");
+        Serial.println(lastSignal, HEX);
+
+        IrReceiver.resume();
+
+    }
+
+    // تنفيذ الحركة بناءً على آخر إشارة محفوظة
+    switch(lastSignal) {
+
+
+        case 0: // Ignore
+            
+        case 0xE718FF00:
+            moveForward();
+            break;
+
+        case 0xAD52FF00:
+            moveBackward();
+            break;
+
+        case 0xF708FF00:
+            turnLeft();
+            break;
+
+        case 0xA55AFF00:
+            turnRight();
+            break;
+
+        case 0xE31CFF00:
+            stop();
+            break;
+
+      
+    }
 }
-```
+
+```        
