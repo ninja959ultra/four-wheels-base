@@ -1,5 +1,3 @@
-# four-wheels-base
-
 ```
 #include <IRremote.hpp>
 #define IR_RECEIVE_PIN 6
@@ -39,14 +37,14 @@ void setup() {
 }
 
 void moveForward() {
-    digitalWrite(inp1, HIGH);
-    digitalWrite(inp2, LOW); // down right
+    digitalWrite(inp1, LOW);
+    digitalWrite(inp2, HIGH); // down left
     digitalWrite(inp3, LOW);
-    digitalWrite(inp4, HIGH); // up right
+    digitalWrite(inp4, HIGH); // down right
     digitalWrite(inp5, HIGH);
     digitalWrite(inp6, LOW); // up left
     digitalWrite(inp7, HIGH);
-    digitalWrite(inp8, LOW); // down left
+    digitalWrite(inp8, LOW); // Up Right
 
     analogWrite(enb1, 200);
     analogWrite(enb2, 200);
@@ -55,8 +53,8 @@ void moveForward() {
 }
 
 void moveBackward() {
-    digitalWrite(inp1, LOW);
-    digitalWrite(inp2, HIGH);
+    digitalWrite(inp1, HIGH);
+    digitalWrite(inp2, LOW);
     digitalWrite(inp3, HIGH);
     digitalWrite(inp4, LOW);
     digitalWrite(inp5, LOW);
@@ -71,12 +69,12 @@ void moveBackward() {
 }
 
 void turnLeft() {
-    digitalWrite(inp1, HIGH);
-    digitalWrite(inp2, LOW);
-    digitalWrite(inp3, LOW);
-    digitalWrite(inp4, HIGH);
-    digitalWrite(inp5, LOW);
-    digitalWrite(inp6, HIGH);
+    digitalWrite(inp1, LOW);
+    digitalWrite(inp2, HIGH);
+    digitalWrite(inp3, HIGH);
+    digitalWrite(inp4, LOW);
+    digitalWrite(inp5, HIGH);
+    digitalWrite(inp6, LOW);
     digitalWrite(inp7, LOW);
     digitalWrite(inp8, HIGH);
 
@@ -93,8 +91,8 @@ void turnRight() {
     digitalWrite(inp4, LOW);
     digitalWrite(inp5, HIGH);
     digitalWrite(inp6, LOW);
-    digitalWrite(inp7, HIGH);
-    digitalWrite(inp8, LOW);
+    digitalWrite(inp7, LOW);
+    digitalWrite(inp8, HIGH);
 
     analogWrite(enb1, 200);
     analogWrite(enb2, 200);
@@ -117,48 +115,7 @@ void stop() {
 }
 
 void loop() {
-
-    static long lastSignal = 0;   // يخزن آخر إشارة تم ضغطها
-
-    if (IrReceiver.decode()) {
-
-        lastSignal = IrReceiver.decodedIRData.decodedRawData;
-
-        Serial.print("New Signal: ");
-        Serial.println(lastSignal, HEX);
-
-        IrReceiver.resume();
-
-    }
-
-    // تنفيذ الحركة بناءً على آخر إشارة محفوظة
-    switch(lastSignal) {
-
-
-        case 0: // Ignore
-            
-        case 0xE718FF00:
-            moveForward();
-            break;
-
-        case 0xAD52FF00:
-            moveBackward();
-            break;
-
-        case 0xF708FF00:
-            turnLeft();
-            break;
-
-        case 0xA55AFF00:
-            turnRight();
-            break;
-
-        case 0xE31CFF00:
-            stop();
-            break;
-
-      
-    }
+  turnLeft();
 }
 
-```        
+```
